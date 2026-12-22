@@ -1,0 +1,30 @@
+  <ion-card>
+  <ion-card-header>
+    <ion-card-title>Calculadora de perímetro del círculo</ion-card-title>
+  </ion-card-header>
+
+  <ion-card-content>
+    <ion-text color="medium">
+      <p>Ingresa el radio del círculo para calcular su perímetro.</p>
+    </ion-text>
+    <ion-input
+        type="number"
+        label="Radio del círculo"
+        label-placement="floating"
+        placeholder="Ejemplo: 5"
+        (ionInput)="radio = $any($event.detail.value)">
+        
+    </ion-input>
+
+    <ion-button expand="block" (click)="calcularPerimetro()">
+        Calcular perímetro
+    </ion-button>
+  </ion-card-content>
+
+  @if (perimetro > 0) {
+  <ion-text color="primary">
+    <h2>El perímetro es: {{ perimetro | number:'1.2-2' }} cms.</h2>
+  </ion-text>
+}
+
+</ion-card>

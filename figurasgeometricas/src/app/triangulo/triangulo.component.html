@@ -1,0 +1,98 @@
+<ion-card>
+
+  <ion-card-header>
+    <ion-card-title>CALCULADORA DE TRIÁNGULOS</ion-card-title>
+  </ion-card-header>
+
+  <ion-card-content>
+
+    <ion-text color="medium">
+      <p>Selecciona el tipo de triángulo que deseas calcular.</p>
+    </ion-text>
+
+    <ion-item>
+      <ion-select
+        label="Tipo de triángulo"
+        label-placement="floating"
+        (ionChange)="cambiarTipo($any($event).detail.value)">
+
+        <ion-select-option value="equilatero">
+          Triángulo equilátero
+        </ion-select-option>
+
+        <ion-select-option value="escaleno">
+          Triángulo escaleno
+        </ion-select-option>
+
+      </ion-select>
+    </ion-item>
+
+    @if (tipoTriangulo === 'equilatero') {
+
+      <ion-input
+        type="number"
+        label="Medida del lado"
+        label-placement="floating"
+        placeholder="Ejemplo: 5 cms"
+        (ionInput)="ladoEquilatero = convertirNumero($any($event).detail.value)">
+      </ion-input>
+
+    }
+
+    @if (tipoTriangulo === 'escaleno') {
+
+      <ion-input
+        type="number"
+        label="Lado A"
+        label-placement="floating"
+        placeholder="Ejemplo: 5 cms"
+        (ionInput)="ladoA = convertirNumero($any($event).detail.value)">
+      </ion-input>
+
+      <ion-input
+        type="number"
+        label="Lado B"
+        label-placement="floating"
+        placeholder="Ejemplo: 7 cms"
+        (ionInput)="ladoB = convertirNumero($any($event).detail.value)">
+      </ion-input>
+
+      <ion-input
+        type="number"
+        label="Lado C"
+        label-placement="floating"
+        placeholder="Ejemplo: 9 cms"
+        (ionInput)="ladoC = convertirNumero($any($event).detail.value)">
+      </ion-input>
+
+    }
+
+    <ion-button
+      expand="block"
+      (click)="calcularPerimetro()">
+      Calcular perímetro
+    </ion-button>
+
+@if (perimetro > 0) {
+
+  <ion-text color="primary">
+    <h2 style="font-size: 24px; font-weight: normal;">
+      El perímetro es: {{ perimetro | number:'1.2-2' }} cms.
+    </h2>
+  </ion-text>
+
+  @if (tipoTriangulo === 'escaleno' && mostrarAdvertencia) {
+
+    <ion-text color="danger">
+      <p style="font-size: 16px; font-weight: normal;">
+        ¡OJO! HAS INGRESADO UN TRIÁNGULO QUE NO ES ESCALENO.
+      </p>
+    </ion-text>
+
+  }
+
+}
+
+  </ion-card-content>
+
+</ion-card>

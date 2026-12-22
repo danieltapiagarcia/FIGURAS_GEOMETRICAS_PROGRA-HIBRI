@@ -1,0 +1,33 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Figuras Geométricas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <ion-item>
+    <ion-label>Selecciona una figura:</ion-label>
+
+    <ion-select
+      [(ngModel)]="figuraSeleccionada"
+      placeholder="Elegir figura">
+
+      <ion-select-option value="circulo">
+        Círculo
+      </ion-select-option>
+
+      <ion-select-option value="triangulo">
+        Triángulo
+      </ion-select-option>
+
+    </ion-select>
+  </ion-item>
+  
+<!-- eslint-disable @angular-eslint/template/prefer-control-flow -->
+<app-circulo *ngIf="figuraSeleccionada === 'circulo'"></app-circulo>
+
+<app-triangulo *ngIf="figuraSeleccionada === 'triangulo'"></app-triangulo>
+<!-- eslint-enable @angular-eslint/template/prefer-control-flow -->
+
+</ion-content>
